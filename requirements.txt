@@ -1,0 +1,4 @@
+# VisionFX runtime dependencies (Python 3.12+ recommended)
+mediapipe>=0.10.35,<1.0
+opencv-contrib-python>=4.10.0,<6.0
+numpy>=1.26.4,<3.0
