@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.DS_Store
+Thumbs.db
+screenshots/
+models/*.task
+assets/images/*.jpg
+assets/images/*.jpeg
+assets/images/*.png
