@@ -1,6 +1,6 @@
 # VisionFX — Interactive Computer-Vision Visual Studio
 
-A Python desktop project inspired by the 12.7-second reference clip. VisionFX uses a webcam, MediaPipe Tasks and OpenCV to combine live face/hand/body tracking with layered editorial-style graphics.
+VisionFX is a Python desktop app that uses a webcam, MediaPipe Tasks and OpenCV to combine live face, hand and body tracking with layered graphics.
 
 > This is an original recreation of the visual approach, not a copy of the exact software used in the clip. The video does not conclusively identify its original application or all of its controls.
 
@@ -27,29 +27,38 @@ A Python desktop project inspired by the 12.7-second reference clip. VisionFX us
 ## Requirements
 
 - Windows 10 or Windows 11 (the included `.bat` launchers are for Windows).
-- Python 3.12 or newer, 64-bit recommended. The launcher prefers Python 3.12 and falls back to the default Python installation.
+- Python 3.12, 64-bit recommended. Python 3.14.5 was also verified with the current dependency bounds. The launcher tries Python 3.12 first, then falls back to the default `python` on `PATH`.
 - A webcam.
 - Internet access during first setup to install Python packages and download the MediaPipe models and optional image backplates.
 - A reasonably modern CPU. The app uses CPU inference and may run slower on older laptops.
 
+The supported dependency ranges are recorded in `requirements.txt`: MediaPipe 0.10.x, OpenCV contrib 4.10 or newer below 6, and NumPy 1.26.4 or newer below 3.
+
 ## Start VisionFX (first run)
 
 1. Extract the ZIP to a normal folder, for example `Desktop\VisionFX`.
-2. Install Python 3.12 (64-bit) from https://www.python.org/downloads/ . During installation, enable **Add Python to PATH**.
-3. Double-click **`install_and_run.bat`**.
-4. The launcher creates `.venv`, installs the requirements, downloads the three MediaPipe `.task` models and optional image assets, then starts VisionFX.
-5. Allow camera access if Windows asks.
+2. Install Python 3.12 (64-bit recommended) from https://www.python.org/downloads/ . During installation, enable **Add Python to PATH**.
+3. From the project folder, double-click **`install_and_run.bat`** or run it in PowerShell:
 
-The first setup needs an internet connection. The model files are several megabytes each. After setup, use **`run.bat`** to start the app again without reinstalling packages. Optional image backplates can be skipped; the app generates fallback textures.
+   ```powershell
+   .\install_and_run.bat
+   ```
 
-If `install_and_run.bat` completes but the wrong camera opens, run:
+4. The launcher creates `.venv`, installs the requirements, downloads the three MediaPipe `.task` models and optional image backplates, checks the setup, then starts VisionFX. Allow camera access if Windows asks.
+
+The first setup needs an internet connection. The model files are several megabytes each. Optional image backplates can be skipped; the app generates fallback textures. After setup, start VisionFX by double-clicking **`run.bat`** or running:
 
 ```powershell
-.venv\Scripts\activate
-python main.py --camera 1
+.\run.bat
 ```
 
-Try camera index `0`, `1`, or `2` depending on the connected webcam.
+To install or repair packages and models without starting the app, use `setup_only.bat`. To choose another camera, pass its index to the launcher:
+
+```powershell
+.\run.bat --camera 1
+```
+
+Try camera index `0`, `1`, or `2` depending on the connected webcam. The default is `0`.
 
 ## Controls
 
@@ -103,19 +112,19 @@ Put a `.jpg` or `.png` backplate in `assets/images/`, then load it in `EffectRen
 ## Troubleshooting
 
 **`python` or `py` is not recognised**  
-Reinstall Python 3.12 and enable **Add Python to PATH**, then reopen the terminal.
+Install Python 3.12 (64-bit recommended) and enable **Add Python to PATH**, then reopen the terminal. The launcher uses the default `python` if the Python launcher cannot find 3.12.
 
 **MediaPipe model download fails**  
 Check your internet connection and run `setup_only.bat` again. The downloader tries the official Google-hosted model URL first and then a community mirror for the hand/face models. It does not use the mirror for the pose model. You can also run `python tools/download_assets.py` from the project folder.
 
 **Camera window is black or cannot open**  
-Close Zoom/Teams/Discord and other apps using the camera. Check Windows Settings → Privacy & security → Camera. Try `python main.py --camera 1` from the activated environment.
+Close Zoom/Teams/Discord and other apps using the camera. Check Windows Settings → Privacy & security → Camera. Try another camera index, for example `.\run.bat --camera 1`.
 
 **No face/hand tracking**  
-Check that the matching `.task` files exist in `models/`. Run `python check_setup.py` to verify the setup.
+Run `.\.venv\Scripts\python.exe check_setup.py` to check the required model files. If any are missing, run `setup_only.bat` from the project folder.
 
 **Low frame rate**  
-Close other camera applications, use a lower camera resolution, or temporarily disable the pose tracker in `src/visionfx/vision.py` by commenting out its initialization and call. The blue silhouette preset needs pose segmentation.
+Close other camera applications, then lower `CAMERA_WIDTH` and `CAMERA_HEIGHT` in `src/visionfx/config.py` (for example, to 640 × 480). VisionFX runs all three trackers for its presets; `T` hides tracking decorations but does not disable inference. The blue silhouette preset also needs pose segmentation.
 
 ## Asset sources and acknowledgements
 
