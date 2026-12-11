@@ -272,7 +272,9 @@ class EffectRenderer:
         background = cv2.convertScaleAbs(background, alpha=0.78, beta=-12)
         masks = getattr(pose_result, "segmentation_masks", None) if pose_result else None
         if masks:
-            mask = np.asarray(masks[0].numpy_view(), dtype=np.float32)
+            # MediaPipe may expose a single-channel mask as HxWx1. Normalize
+            # it to HxW before adding the color-channel dimension for blending.
+            mask = np.asarray(masks[0].numpy_view(), dtype=np.float32).squeeze()
             if mask.shape[:2] != (h, w):
                 mask = cv2.resize(mask, (w, h), interpolation=cv2.INTER_LINEAR)
             mask = np.clip(mask, 0.0, 1.0)
