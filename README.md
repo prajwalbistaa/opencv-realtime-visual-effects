@@ -2,7 +2,7 @@
 
 VisionFX is a Python desktop app that uses a webcam, MediaPipe Tasks and OpenCV to combine live face, hand and body tracking with layered graphics.
 
-> This is an original recreation of the visual approach, not a copy of the exact software used in the clip. The video does not conclusively identify its original application or all of its controls.
+> This is an original recreation of the visual approach, not a copy of the exact software.
 
 ## What is included
 
